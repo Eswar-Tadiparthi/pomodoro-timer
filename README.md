@@ -1,13 +1,14 @@
 # Pomodoro Timer ⏱️
 
-A simple and effective Pomodoro Timer web application built using React and Vite to help users improve productivity.
+A premium Pomodoro Timer web application built with **React** to help users improve productivity by managing focused work and break sessions.
 
 ## 🚀 Features
-- 25-minute work session
-- 5-minute break session
+- Customizable work and break durations
 - Start, Pause, and Reset controls
-- Session completion alerts
-- Clean and responsive UI
+- Sound notification on session completion
+- Circular progress ring visualization
+- Fully responsive and mobile-friendly UI
+- Clean glassmorphism design
 
 ## 🛠️ Tech Stack
 - React
@@ -15,8 +16,7 @@ A simple and effective Pomodoro Timer web application built using React and Vite
 - Vite
 - CSS
 
-## 🔗 Live Demo
-(After deployment, paste Netlify link here)
-
-## 📂 GitHub Repository
-(Your GitHub repo link)
+## 📦 Installation
+```bash
+npm install
+npm run dev
