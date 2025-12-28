@@ -1,0 +1,194 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+  background: radial-gradient(circle at top, #1f2933, #0f172a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+/* =========================
+   APP LAYOUT
+========================= */
+.app {
+  width: 100%;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 380px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================
+   HEADERS
+========================= */
+h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 0.5px;
+}
+
+.session {
+  margin-top: 6px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* =========================
+   PROGRESS RING
+========================= */
+.progress-container {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 16px auto 24px;
+}
+
+.progress-ring {
+  transform: rotate(0deg);
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 10;
+}
+
+.progress-ring-fg {
+  fill: none;
+  stroke: #22c55e;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transition: stroke-dashoffset 1s linear;
+}
+
+/* =========================
+   TIME TEXT
+========================= */
+.time {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 36px;
+  font-weight: bold;
+}
+
+/* =========================
+   CONTROLS
+========================= */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.controls button {
+  min-width: 130px;
+  padding: 12px 0;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Buttons */
+.start {
+  background: #22c55e;
+  color: #000;
+}
+
+.reset {
+  background: #ef4444;
+  color: #fff;
+}
+
+/* =========================
+   SETTINGS (INPUTS)
+========================= */
+.settings {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.settings div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.settings label {
+  font-size: 12px;
+  margin-bottom: 6px;
+  opacity: 0.8;
+}
+
+.settings input {
+  width: 100%;
+  max-width: 110px;
+  padding: 6px;
+  border-radius: 8px;
+  border: none;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+@media (max-width: 420px) {
+  .card {
+    padding: 24px 18px;
+  }
+
+  .progress-container {
+    width: 150px;
+    height: 150px;
+  }
+
+  .time {
+    font-size: 30px;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .controls button {
+    width: 100%;
+  }
+
+  .settings {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .settings input {
+    max-width: 100%;
+  }
+}
