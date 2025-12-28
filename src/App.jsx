@@ -1,133 +1,121 @@
 import { useState, useEffect, useRef } from "react";
 
-function App() {
+export default function App() {
+  // Minutes (editable)
   const [workMinutes, setWorkMinutes] = useState(25);
   const [breakMinutes, setBreakMinutes] = useState(5);
 
-  const [time, setTime] = useState(25 * 60);
+  // Timer state
+  const [time, setTime] = useState(workMinutes * 60);
   const [isRunning, setIsRunning] = useState(false);
   const [isWork, setIsWork] = useState(true);
 
+  // Audio reference
   const audioRef = useRef(null);
-  const soundUnlocked = useRef(false);
 
-  const totalTime = (isWork ? workMinutes : breakMinutes) * 60;
-  const progress = ((totalTime - time) / totalTime) * 100;
-
-  // preload audio
+  // Initialize audio once
   useEffect(() => {
     audioRef.current = new Audio("/notification.mp3");
-    audioRef.current.preload = "auto";
   }, []);
 
-  // sync time when not running
+  // Reset timer when minutes change (only if not running)
   useEffect(() => {
     if (!isRunning) {
-      setTime(totalTime);
+      setTime((isWork ? workMinutes : breakMinutes) * 60);
     }
   }, [workMinutes, breakMinutes, isWork, isRunning]);
 
-  // timer logic
+  // Timer logic
   useEffect(() => {
-    let timer = null;
+    let timer;
 
     if (isRunning && time > 0) {
       timer = setInterval(() => {
         setTime((prev) => prev - 1);
       }, 1000);
-    }
+    } else if (time === 0) {
+      // 🔔 Play sound
+      audioRef.current?.play();
 
-    if (isRunning && time === 0) {
-      if (audioRef.current && soundUnlocked.current) {
-        audioRef.current.currentTime = 0;
-        audioRef.current.play();
-      }
-
-      alert(isWork ? "Work session completed!" : "Break completed!");
-
-      const nextIsWork = !isWork;
-      setIsWork(nextIsWork);
+      // Switch session
+      setIsWork((prev) => !prev);
+      setTime(isWork ? breakMinutes * 60 : workMinutes * 60);
       setIsRunning(false);
-      setTime((nextIsWork ? workMinutes : breakMinutes) * 60);
     }
 
     return () => clearInterval(timer);
-  }, [isRunning, time, isWork, workMinutes, breakMinutes]);
+  }, [isRunning, time]);
 
+  // Format time MM:SS
   const formatTime = () => {
     const minutes = Math.floor(time / 60);
     const seconds = time % 60;
     return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
   };
 
-  const handleStartPause = () => {
-    // unlock sound on first user interaction
-    if (!soundUnlocked.current && audioRef.current) {
-      audioRef.current.play().catch(() => {});
-      audioRef.current.pause();
-      soundUnlocked.current = true;
-    }
-    setIsRunning(!isRunning);
-  };
-
-  const resetTimer = () => {
-    setIsRunning(false);
-    setIsWork(true);
-    setTime(workMinutes * 60);
-  };
+  // Progress ring calculation
+  const totalTime = (isWork ? workMinutes : breakMinutes) * 60;
+  const progress = ((totalTime - time) / totalTime) * 100;
 
   return (
     <div className="app">
       <div className="card">
         <h1>Pomodoro Timer</h1>
-        <p className="session">
-          {isWork ? "Work Session" : "Break Session"}
-        </p>
+        <h2>{isWork ? "Work Session" : "Break Session"}</h2>
 
         {/* Progress Ring */}
         <div className="progress-container">
-          <svg className="progress-ring" width="180" height="180">
+          <svg className="progress-ring" width="200" height="200">
             <circle
               className="progress-ring-bg"
-              cx="90"
-              cy="90"
-              r="80"
+              cx="100"
+              cy="100"
+              r="90"
             />
             <circle
-              className="progress-ring-fg"
-              cx="90"
-              cy="90"
-              r="80"
+              className="progress-ring-fill"
+              cx="100"
+              cy="100"
+              r="90"
               style={{
-                strokeDasharray: 2 * Math.PI * 80,
-                strokeDashoffset:
-                  2 * Math.PI * 80 * (1 - progress / 100),
+                strokeDasharray: 565,
+                strokeDashoffset: 565 - (progress / 100) * 565,
               }}
             />
           </svg>
           <div className="time">{formatTime()}</div>
         </div>
 
-        <div className="controls">
-          <button className="start" onClick={handleStartPause}>
+        {/* Buttons */}
+        <div className="buttons">
+          <button
+            className="start"
+            onClick={() => setIsRunning((prev) => !prev)}
+          >
             {isRunning ? "Pause" : "Start"}
           </button>
-          <button className="reset" onClick={resetTimer}>
+
+          <button
+            className="reset"
+            onClick={() => {
+              setIsRunning(false);
+              setIsWork(true);
+              setTime(workMinutes * 60);
+            }}
+          >
             Reset
           </button>
         </div>
 
-        <div className="settings">
+        {/* Inputs */}
+        <div className="inputs">
           <div>
             <label>Work (min)</label>
             <input
               type="number"
               min="1"
               value={workMinutes}
-              onChange={(e) =>
-                setWorkMinutes(Math.max(1, Number(e.target.value)))
-              }
-              disabled={isRunning}
+              onChange={(e) => setWorkMinutes(Number(e.target.value))}
             />
           </div>
 
@@ -137,10 +125,7 @@ function App() {
               type="number"
               min="1"
               value={breakMinutes}
-              onChange={(e) =>
-                setBreakMinutes(Math.max(1, Number(e.target.value)))
-              }
-              disabled={isRunning}
+              onChange={(e) => setBreakMinutes(Number(e.target.value))}
             />
           </div>
         </div>
@@ -148,5 +133,3 @@ function App() {
     </div>
   );
 }
-
-export default App;
